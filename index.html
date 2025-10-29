@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verbos reflexivos – Clasificación, Presente y Pretérito</title>
+<style>
+  :root{
+    --bg:#0b132b;
+    --card:#1c2541;
+    --ink:#f7f7ff;
+    --muted:#9fb4ff;
+    --stripe:#162036;
+    --accent:#5bc0be;
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1200px;margin:48px auto;padding:24px}
+  .card{background:var(--card);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);padding:28px}
+  h1{margin:0 0 8px;font-size:36px;letter-spacing:.3px}
+  p.lead{margin:0 0 22px;color:var(--muted);font-size:18px}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 22px}
+  .select{appearance:none;background:#0e1934;border:1px solid rgba(255,255,255,.18);color:var(--ink);padding:10px 14px;border-radius:12px;font-size:16px}
+  .pill{border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:14px}
+  button.reset{background:var(--accent);color:var(--bg);border:none;border-radius:10px;padding:8px 16px;font-weight:600;cursor:pointer;transition:0.2s}
+  button.reset:hover{background:#6ad7d5}
+  table{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;font-size:20px;overflow:hidden}
+  thead th{background:linear-gradient(0deg,var(--card),var(--card));color:var(--ink);text-align:center;padding:14px 10px;font-weight:700;border-bottom:2px solid rgba(255,255,255,.12)}
+  tbody td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+  tbody tr:nth-child(even){background:var(--stripe)}
+  tbody tr:hover{outline:2px solid rgba(91,192,190,.45);outline-offset:-2px}
+  .verb{font-weight:700;color:var(--accent);white-space:nowrap}
+  .en{color:var(--muted);font-weight:500;font-size:14px}
+  .note{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.45}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Verbos reflexivos – Clasificación, Presente y Pretérito</h1>
+      <p class="lead">Reflexive Verbs – Classification, Present & Preterite (bilingüe). Usa los selectores para cambiar el tiempo verbal y el tipo de verbo.</p>
+
+      <div class="controls">
+        <label class="pill">Tiempo / Tense</label>
+        <select id="tense" class="select">
+          <option value="preterite">Pretérito / Past</option>
+          <option value="present">Presente / Present</option>
+        </select>
+
+        <label class="pill">Categoría / Category</label>
+        <select id="category" class="select">
+          <option value="all">Todos / All</option>
+          <option value="acciones">Acciones / Actions</option>
+          <option value="emociones">Emociones / Emotions</option>
+        </select>
+
+        <button id="resetBtn" class="reset">🔄 Mostrar todos / Show All</button>
+      </div>
+
+      <table aria-label="Verbos reflexivos en presente y pretérito">
+        <thead>
+          <tr>
+            <th>Verbo (infinitivo)<div class="en">Verb (infinitive)</div></th>
+            <th>yo</th><th>tú</th><th>él/ella/ud.</th><th>nosotros/as</th><th>vosotros/as</th><th>ellos/ellas/uds.</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <p class="note">
+        <strong>Notas / Notes:</strong><br>
+        <span class="pill">caerse</span> 3ª persona i→y en pasado: <em>se cayó, se cayeron</em>. / 3rd person i→y change in past tense.<br>
+        <span class="pill">ponerse</span> raíz irregular en pasado: <em>pus-</em>. / irregular stem in past tense.<br>
+        <span class="pill">reírse</span> lleva acento en presente: <em>me río, te ríes…</em> / has accents in present tense.<br>
+        <span class="pill">sentirse</span> e→i en 3ª del pasado: <em>se sintió</em> / diptonga en presente: <em>me siento</em>. / stem change e→i (past), e→ie (present).
+      </p>
+    </div>
+  </div>
+
+<script>
+const data = [
+  {inf:"caerse", en:"to fall down", cat:"acciones", present:["me caigo","te caes","se cae","nos caemos","os caéis","se caen"], preterite:["me caí","te caíste","se cayó","nos caímos","os caísteis","se cayeron"]},
+  {inf:"hacerse daño", en:"to hurt oneself", cat:"acciones", present:["me hago (daño)","te haces (daño)","se hace (daño)","nos hacemos (daño)","os hacéis (daño)","se hacen (daño)"], preterite:["me hice (daño)","te hiciste (daño)","se hizo (daño)","nos hicimos (daño)","os hicisteis (daño)","se hicieron (daño)"]},
+  {inf:"saltar", en:"to jump", cat:"acciones", present:["me salto","te saltas","se salta","nos saltamos","os saltáis","se saltan"], preterite:["me salté","te saltaste","se saltó","nos saltamos","os saltasteis","se saltaron"]},
+  {inf:"enojarse", en:"to get angry", cat:"emociones", present:["me enojo","te enojas","se enoja","nos enojamos","os enojáis","se enojan"], preterite:["me enojé","te enojaste","se enojó","nos enojamos","os enojasteis","se enojaron"]},
+  {inf:"pelearse", en:"to fight/argue", cat:"emociones", present:["me peleo","te peleas","se pelea","nos peleamos","os peleáis","se pelean"], preterite:["me peleé","te peleaste","se peleó","nos peleamos","os peleasteis","se pelearon"]},
+  {inf:"reírse", en:"to laugh", cat:"emociones", present:["me río","te ríes","se ríe","nos reímos","os reís","se ríen"], preterite:["me reí","te reíste","se rió","nos reímos","os reísteis","se rieron"]},
+  {inf:"ponerse", en:"to become / to put on", cat:"emociones", present:["me pongo","te pones","se pone","nos ponemos","os ponéis","se ponen"], preterite:["me puse","te pusiste","se puso","nos pusimos","os pusisteis","se pusieron"]},
+  {inf:"sentirse", en:"to feel", cat:"emociones", present:["me siento","te sientes","se siente","nos sentimos","os sentís","se sienten"], preterite:["me sentí","te sentiste","se sintió","nos sentimos","os sentisteis","se sintieron"]}
+];
+
+const tbody = document.getElementById('rows');
+const tenseSel = document.getElementById('tense');
+const catSel = document.getElementById('category');
+const resetBtn = document.getElementById('resetBtn');
+
+function render(){
+  const tense = tenseSel.value;
+  const cat = catSel.value;
+  tbody.innerHTML = data
+    .filter(v => cat === 'all' || v.cat === cat)
+    .map(v => `
+      <tr>
+        <td class="verb">${v.inf}<div class="en">${v.en}</div></td>
+        <td>${v[tense][0]}</td>
+        <td>${v[tense][1]}</td>
+        <td>${v[tense][2]}</td>
+        <td>${v[tense][3]}</td>
+        <td>${v[tense][4]}</td>
+        <td>${v[tense][5]}</td>
+      </tr>`).join('');
+}
+
+function resetFilters(){
+  tenseSel.value = 'preterite';
+  catSel.value = 'all';
+  render();
+}
+
+resetBtn.addEventListener('click', resetFilters);
+
+tenseSel.addEventListener('change', render);
+catSel.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
